@@ -1,0 +1,100 @@
+import React, { useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { ShoppingCartIcon, MenuIcon, XIcon } from 'lucide-react'
+import { useCart } from '../context/CartContext.tsx'
+export function Header() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const { items } = useCart()
+  const location = useLocation()
+  const navLinks = [
+    {
+      name: 'Beranda',
+      path: '/',
+    },
+    {
+      name: 'Katalog',
+      path: '/#katalog',
+    },
+    {
+      name: 'Profil',
+      path: '/#profil',
+    },
+    {
+      name: 'Testimoni',
+      path: '/#testimoni',
+    },
+    {
+      name: 'Hubungi Kami',
+      path: '/contact',
+    },
+  ]
+  const cartCount = items.reduce((sum, item) => sum + item.quantity, 0)
+  return (
+    <header className="bg-[#3E1A00] sticky top-0 z-50 border-b border-[#F47C0F]/20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          <Link to="/" className="flex items-center space-x-3">
+            <img
+              src="https://uploadthingy.s3.us-west-1.amazonaws.com/6SCo9NGQqhaYCkJMySEzQQ/logo_bolsus.png"
+              alt="Bolsus Celebes Logo"
+              className="h-12 w-12 sm:h-14 sm:w-14 object-contain"
+            />
+            <div className="text-xl sm:text-2xl font-bold text-[#FFF042]">
+              Bolsus Celebes
+            </div>
+          </Link>
+          <nav className="hidden md:flex space-x-8">
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.path}
+                className="text-white hover:text-[#F47C0F] transition-colors duration-200 font-medium"
+              >
+                {link.name}
+              </a>
+            ))}
+          </nav>
+          <div className="flex items-center space-x-4">
+            <Link
+              to="/cart"
+              className="relative p-2 hover:bg-[#F47C0F]/10 rounded-lg transition-colors"
+            >
+              <ShoppingCartIcon className="w-6 h-6 text-[#FFF042]" />
+              {cartCount > 0 && (
+                <span className="absolute -top-1 -right-1 bg-[#F47C0F] text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 text-white"
+            >
+              {mobileMenuOpen ? (
+                <XIcon className="w-6 h-6" />
+              ) : (
+                <MenuIcon className="w-6 h-6" />
+              )}
+            </button>
+          </div>
+        </div>
+        {mobileMenuOpen && (
+          <div className="md:hidden py-4 border-t border-[#F47C0F]/20">
+            <nav className="flex flex-col space-y-3">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.path}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-white hover:text-[#F47C0F] transition-colors px-2 py-1"
+                >
+                  {link.name}
+                </a>
+              ))}
+            </nav>
+          </div>
+        )}
+      </div>
+    </header>
+  )
+}

@@ -1,0 +1,163 @@
+import React, { useState } from 'react'
+import {
+  MapPinIcon,
+  PhoneIcon,
+  MailIcon,
+  ClockIcon,
+  InstagramIcon,
+  CheckIcon,
+} from 'lucide-react'
+export function Contact() {
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    message: '',
+  })
+  const [showSuccess, setShowSuccess] = useState(false)
+ const handleSubmit = (e) => {
+    e.preventDefault()
+    setShowSuccess(true)
+    setFormData({
+      name: '',
+      phone: '',
+      message: '',
+    })
+    setTimeout(() => setShowSuccess(false), 3000)
+  }
+  return (
+    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <h1 className="text-4xl font-bold text-[#FFF042] mb-4 text-center">
+        Hubungi Kami
+      </h1>
+      <p className="text-center text-gray-300 mb-12">
+        Kami siap melayani pertanyaan dan pesanan Anda
+      </p>
+      {showSuccess && (
+        <div className="max-w-2xl mx-auto mb-6 bg-green-600 text-white px-6 py-3 rounded-lg flex items-center space-x-2">
+          <CheckIcon className="w-5 h-5" />
+          <span>Terima kasih. Pesan Anda telah terkirim.</span>
+        </div>
+      )}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div>
+          <h2 className="text-2xl font-bold text-white mb-6">
+            Informasi Bisnis
+          </h2>
+          <div className="space-y-6">
+            <div className="flex items-start space-x-4">
+              <MapPinIcon className="w-6 h-6 text-[#F47C0F] flex-shrink-0 mt-1" />
+              <div>
+                <h3 className="font-semibold text-white mb-1">Alamat</h3>
+                <p className="text-gray-300">
+                  Jl. Tamangapa Raya No.5, Kassi-Kassi, Kec. Manggala, Kabupaten
+                  Gowa, Sulawesi Selatan
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start space-x-4">
+              <PhoneIcon className="w-6 h-6 text-[#F47C0F] flex-shrink-0 mt-1" />
+              <div>
+                <h3 className="font-semibold text-white mb-1">Telepon</h3>
+                <p className="text-gray-300">+6283131617855</p>
+              </div>
+            </div>
+            <div className="flex items-start space-x-4">
+              <MailIcon className="w-6 h-6 text-[#F47C0F] flex-shrink-0 mt-1" />
+              <div>
+                <h3 className="font-semibold text-white mb-1">Email</h3>
+                <p className="text-gray-300">info@bolsuscelebes.com</p>
+              </div>
+            </div>
+            <div className="flex items-start space-x-4">
+              <ClockIcon className="w-6 h-6 text-[#F47C0F] flex-shrink-0 mt-1" />
+              <div>
+                <h3 className="font-semibold text-white mb-1">
+                  Jam Operasional
+                </h3>
+                <p className="text-gray-300">
+                  07:00 – 21:00 WITA (Setiap Hari)
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start space-x-4">
+              <InstagramIcon className="w-6 h-6 text-[#F47C0F] flex-shrink-0 mt-1" />
+              <div>
+                <h3 className="font-semibold text-white mb-1">Instagram</h3>
+                <a
+                  href="https://www.instagram.com/bolsuscelebes"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#FFF042] hover:text-[#F47C0F] transition-colors"
+                >
+                  @bolsuscelebes
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h2 className="text-2xl font-bold text-white mb-6">Form Kontak</h2>
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div>
+              <label className="block text-white font-semibold mb-2">
+                Nama Lengkap
+              </label>
+              <input
+                type="text"
+                required
+                value={formData.name}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    name: e.target.value,
+                  })
+                }
+                className="w-full bg-[#3E1A00] text-white border border-[#F47C0F]/20 rounded-lg px-4 py-3 focus:outline-none focus:border-[#F47C0F]"
+              />
+            </div>
+            <div>
+              <label className="block text-white font-semibold mb-2">
+                Nomor Telepon/WA
+              </label>
+              <input
+                type="tel"
+                required
+                value={formData.phone}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    phone: e.target.value,
+                  })
+                }
+                className="w-full bg-[#3E1A00] text-white border border-[#F47C0F]/20 rounded-lg px-4 py-3 focus:outline-none focus:border-[#F47C0F]"
+              />
+            </div>
+            <div>
+              <label className="block text-white font-semibold mb-2">
+                Pesan
+              </label>
+              <textarea
+                required
+                rows={5}
+                value={formData.message}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    message: e.target.value,
+                  })
+                }
+                className="w-full bg-[#3E1A00] text-white border border-[#F47C0F]/20 rounded-lg px-4 py-3 focus:outline-none focus:border-[#F47C0F]"
+              />
+            </div>
+            <button
+              type="submit"
+              className="w-full bg-[#F47C0F] hover:bg-[#FFF042] text-white hover:text-[#2B1B0E] px-6 py-3 rounded-lg font-bold transition-all duration-200"
+            >
+              Kirim
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+  )
+}

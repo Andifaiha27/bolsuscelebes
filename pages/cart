@@ -1,0 +1,108 @@
+import React from 'react'
+import { useCart } from '../context/CartContext.tsx'
+import { Link, useNavigate } from 'react-router-dom'
+import { TrashIcon, ShoppingBagIcon } from 'lucide-react'
+export function Cart() {
+  const { items, removeFromCart, updateQuantity, total } = useCart()
+  const navigate = useNavigate()
+  if (items.length === 0) {
+    return (
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+        <ShoppingBagIcon className="w-24 h-24 text-[#F47C0F]/30 mx-auto mb-6" />
+        <h2 className="text-3xl font-bold text-white mb-4">
+          Keranjang Belanja
+        </h2>
+        <p className="text-gray-300 mb-8">Belum ada produk di keranjang.</p>
+        <Link
+          to="/"
+          className="inline-block bg-[#F47C0F] hover:bg-[#FFF042] text-white hover:text-[#2B1B0E] px-8 py-3 rounded-lg font-semibold transition-all duration-200"
+        >
+          Lanjutkan Belanja
+        </Link>
+      </main>
+    )
+  }
+  return (
+    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <h1 className="text-4xl font-bold text-[#FFF042] mb-8">
+        Keranjang Belanja
+      </h1>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="lg:col-span-2 space-y-4">
+          {items.map((item) => (
+            <div
+              key={`${item.id}-${item.variant}`}
+              className="bg-[#3E1A00] rounded-lg p-4 flex gap-4 border border-[#F47C0F]/20"
+            >
+              <img
+                src={item.image}
+                alt={item.name}
+                className="w-24 h-24 object-cover rounded-lg"
+              />
+              <div className="flex-1">
+                <h3 className="text-lg font-bold text-white">{item.name}</h3>
+                <p className="text-sm text-gray-400">Varian: {item.variant}</p>
+                <p className="text-[#F47C0F] font-bold mt-2">
+                  Rp{item.price.toLocaleString('id-ID')}
+                </p>
+              </div>
+              <div className="flex flex-col items-end justify-between">
+                <button
+                  onClick={() => removeFromCart(`${item.id}-${item.variant}`)}
+                  className="text-red-400 hover:text-red-300 transition-colors"
+                >
+                  <TrashIcon className="w-5 h-5" />
+                </button>
+                <input
+                  type="number"
+                  min="1"
+                  value={item.quantity}
+                  onChange={(e) =>
+                    updateQuantity(
+                      `${item.id}-${item.variant}`,
+                      Math.max(1, parseInt(e.target.value) || 1),
+                    )
+                  }
+                  className="bg-[#2B1B0E] text-white border border-[#F47C0F]/20 rounded px-2 py-1 w-16 text-center"
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="lg:col-span-1">
+          <div className="bg-[#3E1A00] rounded-lg p-6 border border-[#F47C0F]/20 sticky top-20">
+            <h3 className="text-2xl font-bold text-[#FFF042] mb-4">
+              Ringkasan
+            </h3>
+            <div className="space-y-3 mb-6">
+              <div className="flex justify-between text-gray-300">
+                <span>Subtotal</span>
+                <span>Rp{total.toLocaleString('id-ID')}</span>
+              </div>
+              <div className="border-t border-[#F47C0F]/20 pt-3">
+                <div className="flex justify-between text-xl font-bold">
+                  <span className="text-white">Total</span>
+                  <span className="text-[#F47C0F]">
+                    Rp{total.toLocaleString('id-ID')}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <button
+              onClick={() => navigate('/checkout')}
+              className="w-full bg-[#F47C0F] hover:bg-[#FFF042] text-white hover:text-[#2B1B0E] px-6 py-3 rounded-lg font-bold transition-all duration-200 mb-3"
+            >
+              Checkout
+            </button>
+            <Link
+              to="/"
+              className="block text-center text-[#FFF042] hover:text-[#F47C0F] transition-colors"
+            >
+              Lanjutkan Belanja
+            </Link>
+          </div>
+        </div>
+      </div>
+    </main>
+  )
+}

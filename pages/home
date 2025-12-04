@@ -1,0 +1,154 @@
+import React from 'react'
+import { ProductCard } from '../components/ProductCard.tsx'
+import { ChevronRightIcon, CheckCircleIcon } from 'lucide-react'
+const products = [
+  {
+    id: 'black-forest',
+    name: 'Bolu Susu Black Forest',
+    description:
+      'Perpaduan sempurna cokelat hitam dan cherry dengan tekstur lembut khas bolu susu.',
+    price: 42000,
+    image:
+      'https://uploadthingy.s3.us-west-1.amazonaws.com/3ZHGi474tg9ekrX6ATh8Xn/coklat_black_forest.jpg',
+  },
+  {
+    id: 'pandan-coklat',
+    name: 'Bolu Susu Pandan Coklat',
+    description:
+      'Kombinasi unik pandan hijau segar dengan cokelat lembut yang menggoda.',
+    price: 40000,
+    image:
+      'https://uploadthingy.s3.us-west-1.amazonaws.com/8WM8FKphfXRNEP8EQvpsUq/coklat_pandan.jpg',
+  },
+  {
+    id: 'tiramisu',
+    name: 'Bolu Susu Coklat Tiramisu',
+    description:
+      'Cita rasa tiramisu Italia dalam balutan bolu susu cokelat yang lembut.',
+    price: 43000,
+    image:
+      'https://uploadthingy.s3.us-west-1.amazonaws.com/h7sFyt6QFL3Sdjdrc12fBn/coklat_tiramisu.jpg',
+  },
+]
+const testimonials = [
+  {
+    name: 'Rini',
+    text: 'Tekstur lembut, rasa susu seimbang—benar-benar nagih.',
+  },
+  {
+    name: 'Andi',
+    text: 'Varian keju kaya rasa, cocok untuk semua umur.',
+  },
+  {
+    name: 'Fajar',
+    text: 'Pelayanan cepat, kualitas konsisten. Recommended.',
+  },
+]
+export function Home() {
+  return (
+    <main className="w-full">
+      <section
+        className="relative bg-gradient-to-b from-[#3E1A00] to-[#2B1B0E] py-20 lg:py-32 bg-cover bg-center"
+        style={{
+          backgroundImage:
+            "url('https://uploadthingy.s3.us-west-1.amazonaws.com/h9gvr4z4nJ6oY6kUWEDzTT/bakground_home.jpg')",
+          backgroundBlendMode: 'overlay',
+        }}
+      >
+        <div className="absolute inset-0 bg-[#2B1B0E]/70"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
+              <span className="text-white">Bolsus Celebes — </span>
+              <span className="text-[#FFF042]">Bolu Susunya Sulawesi</span>
+            </h1>
+            <p className="text-xl text-gray-100 mb-8 max-w-3xl mx-auto drop-shadow-lg">
+              Bolu susu khas Sulawesi dengan tekstur lembut dan aroma
+              menggoda—dibuat segar setiap hari.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a
+                href="#katalog"
+                className="bg-[#F47C0F] hover:bg-[#FFF042] text-white hover:text-[#2B1B0E] px-8 py-4 rounded-lg font-bold text-lg transition-all duration-200 inline-flex items-center justify-center shadow-lg"
+              >
+                Lihat Produk
+                <ChevronRightIcon className="ml-2 w-5 h-5" />
+              </a>
+              <a
+                href="https://wa.me/6283131617855"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-transparent border-2 border-[#FFF042] text-[#FFF042] hover:bg-[#FFF042] hover:text-[#2B1B0E] px-8 py-4 rounded-lg font-bold text-lg transition-all duration-200 shadow-lg"
+              >
+                Konsultasi Order
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="katalog" className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-bold text-center mb-4">
+            <span className="text-[#FFF042]">Katalog</span>{' '}
+            <span className="text-white">Produk</span>
+          </h2>
+          <p className="text-center text-gray-300 mb-12 max-w-2xl mx-auto">
+            3 varian rasa bolu susu premium dengan kualitas terbaik
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {products.map((product) => (
+              <ProductCard key={product.id} {...product} />
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="profil" className="py-20 bg-[#3E1A00]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-bold text-center mb-8">
+            <span className="text-[#FFF042]">Profil</span>
+          </h2>
+          <p className="text-center text-gray-300 text-lg mb-12 max-w-3xl mx-auto">
+            Kami berkomitmen pada kualitas dan konsistensi. Dengan bahan
+            terkurasi dan standar kebersihan tinggi, Bolsus Celebes menghadirkan
+            bolu susu dengan tekstur lembut serta cita rasa autentik Sulawesi.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              'Segar Setiap Hari',
+              'Kontrol Kualitas',
+              'Cita Rasa Autentik',
+            ].map((value, idx) => (
+              <div
+                key={idx}
+                className="bg-[#2B1B0E] p-6 rounded-lg border border-[#F47C0F]/20 text-center"
+              >
+                <CheckCircleIcon className="w-12 h-12 text-[#F47C0F] mx-auto mb-4" />
+                <h3 className="text-xl font-bold text-[#FFF042]">{value}</h3>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="testimoni" className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-bold text-center mb-12">
+            <span className="text-[#FFF042]">Testimoni</span>
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, idx) => (
+              <div
+                key={idx}
+                className="bg-[#3E1A00] p-6 rounded-lg border border-[#F47C0F]/20"
+              >
+                <p className="text-gray-300 italic mb-4">
+                  "{testimonial.text}"
+                </p>
+                <p className="text-[#F47C0F] font-bold">— {testimonial.name}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+  )
+}

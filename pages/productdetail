@@ -1,0 +1,135 @@
+import React, { useState } from 'react'
+import { useParams, useNavigate } from 'react-router-dom'
+import { useCart } from '../context/CartContext.tsx'
+import { CheckIcon } from 'lucide-react'
+const productData = {
+  'black-forest': {
+    name: 'Bolu Susu Black Forest',
+    price: 42000,
+    description:
+      'Perpaduan sempurna cokelat hitam premium dan cherry pilihan dengan tekstur lembut khas bolu susu. Kombinasi bahan berkualitas dan proses panggang terkontrol menghadirkan bolu yang lembut dengan profil rasa yang kaya—ideal untuk konsumsi harian dan bingkisan spesial.',
+    image:
+      'https://uploadthingy.s3.us-west-1.amazonaws.com/3ZHGi474tg9ekrX6ATh8Xn/coklat_black_forest.jpg',
+    variants: ['Kecil', 'Sedang', 'Besar'],
+  },
+  'pandan-coklat': {
+    name: 'Bolu Susu Pandan Coklat',
+    price: 40000,
+    description:
+      'Kombinasi unik pandan hijau segar dengan cokelat lembut yang menggoda. Perpaduan warna dan rasa yang menarik dengan tekstur bolu susu yang lembut—cocok untuk berbagai acara.',
+    image:
+      'https://uploadthingy.s3.us-west-1.amazonaws.com/8WM8FKphfXRNEP8EQvpsUq/coklat_pandan.jpg',
+    variants: ['Kecil', 'Sedang', 'Besar'],
+  },
+  tiramisu: {
+    name: 'Bolu Susu Coklat Tiramisu',
+    price: 43000,
+    description:
+      'Cita rasa tiramisu Italia dalam balutan bolu susu cokelat yang lembut. Kombinasi kopi dan mascarpone memberikan pengalaman rasa yang sophisticated dan menggoda.',
+    image:
+      'https://uploadthingy.s3.us-west-1.amazonaws.com/h7sFyt6QFL3Sdjdrc12fBn/coklat_tiramisu.jpg',
+    variants: ['Kecil', 'Sedang', 'Besar'],
+  },
+}
+export function ProductDetail() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const { addToCart } = useCart();
+
+  const [selectedVariant, setSelectedVariant] = useState('Sedang');
+  const [quantity, setQuantity] = useState(1);
+  const [showSuccess, setShowSuccess] = useState(false);
+
+  const product = id ? productData[id] : null;
+
+  if (!product) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 py-20 text-center">
+        <h2 className="text-2xl text-white">Produk tidak ditemukan</h2>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      {/* konten product detail */}
+    </div>
+  );
+}
+  const handleAddToCart = () => {
+    addToCart({
+      id: id,
+      name: product.name,
+      price: product.price,
+      variant: selectedVariant,
+      image: product.image,
+      quantity,
+    })
+    setShowSuccess(true)
+    setTimeout(() => setShowSuccess(false), 3000)
+  }
+  return (
+    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      {showSuccess && (
+        <div className="fixed top-20 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg flex items-center space-x-2 z-50 animate-fade-in">
+          <CheckIcon className="w-5 h-5" />
+          <span>Produk masuk ke keranjang belanja Anda.</span>
+        </div>
+      )}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="rounded-lg overflow-hidden">
+          <img
+            src={product.image}
+            alt={product.name}
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div>
+          <h1 className="text-4xl font-bold text-[#FFF042] mb-4">
+            {product.name}
+          </h1>
+          <p className="text-3xl font-bold text-[#F47C0F] mb-6">
+            Rp{product.price.toLocaleString('id-ID')}
+          </p>
+          <p className="text-gray-300 text-lg mb-8">{product.description}</p>
+          <div className="mb-6">
+            <label className="block text-white font-semibold mb-3">
+              Varian:
+            </label>
+            <div className="flex gap-3">
+              {product.variants.map((variant) => (
+                <button
+                  key={variant}
+                  onClick={() => setSelectedVariant(variant)}
+                  className={`px-6 py-3 rounded-lg font-semibold transition-all duration-200 ${selectedVariant === variant ? 'bg-[#F47C0F] text-white' : 'bg-[#3E1A00] text-gray-300 hover:bg-[#F47C0F]/20'}`}
+                >
+                  {variant}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="mb-8">
+            <label className="block text-white font-semibold mb-3">
+              Jumlah:
+            </label>
+            <input
+              type="number"
+              min="1"
+              value={quantity}
+              onChange={(e) =>
+                setQuantity(Math.max(1, parseInt(e.target.value) || 1))
+              }
+              className="bg-[#3E1A00] text-white border border-[#F47C0F]/20 rounded-lg px-4 py-3 w-32 focus:outline-none focus:border-[#F47C0F]"
+            />
+          </div>
+          <button
+            onClick={handleAddToCart}
+            className="w-full bg-[#F47C0F] hover:bg-[#FFF042] text-white hover:text-[#2B1B0E] px-8 py-4 rounded-lg font-bold text-lg transition-all duration-200"
+          >
+            Tambah ke Keranjang
+          </button>
+        </div>
+      </div>
+    </main>
+  )
+
